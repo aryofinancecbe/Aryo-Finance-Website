@@ -16,8 +16,8 @@
   "use strict";
 
   var DUPLICATE_WINDOW_MS = 120000; // 2 minutes
-  var SUBMIT_TIMEOUT_MS = 20000; // 20 seconds max wait for server confirmation
-  var POST_LOAD_GRACE_MS = 2500; // Grace period after iframe onload for postMessage
+  var SUBMIT_TIMEOUT_MS = 25000; // 25 seconds max wait for server confirmation
+  var POST_LOAD_GRACE_MS = 10000; // Allow Google Apps Script nested HtmlService sandboxFrame to bootstrap
   var LAST_SUBMIT_KEY = "aryo_last_submission_v1";
 
   var MESSAGES = {
@@ -258,7 +258,20 @@
     }
   }
 
-  function isTrustedConfirmationOrigin(origin, scriptUrl) {
+  function generateConfirmToken() {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      var out = "";
+      for (var i = 0; i < bytes.length; i++) {
+        out += bytes[i].toString(16).padStart(2, "0");
+      }
+      return out;
+    }
+    return String(Date.now()) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  }
+
+  function isTrustedConfirmationOrigin(origin, scriptUrl, hasValidToken) {
     if (!origin) return false;
     if (/^https:\/\/script\.google\.com$/i.test(origin)) return true;
     if (/^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/i.test(origin)) return true;
@@ -266,6 +279,9 @@
       var targetOrigin = new URL(scriptUrl, window.location.href).origin;
       if (origin === targetOrigin) return true;
     } catch (e) {}
+    // Google Apps Script userHtmlFrame can occasionally emit opaque origin "null";
+    // accept ONLY when the 128-bit per-submission cryptographic confirmToken matches.
+    if (origin === "null" && hasValidToken) return true;
     return false;
   }
 
@@ -310,9 +326,11 @@
         transportForm.appendChild(input);
       }
 
-      // Send both full JSON payload and responseMode="postMessage"
+      // Send full JSON payload plus top-level confirmation metadata and responseMode="postMessage"
       appendHiddenField("payload", JSON.stringify(payload));
       appendHiddenField("responseMode", "postMessage");
+      appendHiddenField("eventId", payload.eventId);
+      appendHiddenField("confirmToken", payload.confirmToken);
 
       function cleanup() {
         window.removeEventListener("message", onMessage);
@@ -341,10 +359,13 @@
 
       function onMessage(event) {
         if (!event || !event.data || event.data.source !== "aryo-finance-enquiry") return;
-        if (!isTrustedConfirmationOrigin(event.origin, scriptUrl)) return;
 
         var result = event.data.result || {};
-        if (result.eventId && result.eventId !== payload.eventId) return;
+        if (!result.eventId || result.eventId !== payload.eventId) return;
+
+        var hasValidToken = Boolean(payload.confirmToken && result.confirmToken === payload.confirmToken);
+        if (!hasValidToken) return;
+        if (!isTrustedConfirmationOrigin(event.origin, scriptUrl, hasValidToken)) return;
 
         if (result.status === "success") {
           finishOk(result);
@@ -364,6 +385,14 @@
       var formSubmitted = false;
       iframe.addEventListener("load", function () {
         if (!formSubmitted || settled) return;
+        // Ignore the browser's initial about:blank load before cross-origin navigation completes
+        try {
+          if (iframe.contentWindow && iframe.contentWindow.location && iframe.contentWindow.location.href === "about:blank") {
+            return;
+          }
+        } catch (crossOriginErr) {
+          // Expected SecurityError once iframe has navigated to Google Apps Script
+        }
         if (loadGraceTimer) clearTimeout(loadGraceTimer);
         loadGraceTimer = setTimeout(function () {
           if (settled) return;
@@ -453,9 +482,10 @@
         return;
       }
 
-      // Prepare payload matching all 22 Google Sheets columns
+      // Prepare payload matching all 22 Google Sheets columns + per-submission confirmToken
       var attribution = window.ARYO_TRACKING ? window.ARYO_TRACKING.getAttribution() : {};
       var eventId = window.ARYO_TRACKING ? window.ARYO_TRACKING.generateEventId() : "AF-" + Date.now();
+      var confirmToken = generateConfirmToken();
       var pageIdentifier = form.getAttribute("data-page-name") || window.location.pathname || "/";
 
       var payload = {
@@ -478,6 +508,7 @@
         fbclid: attribution.fbclid || "",
         gclid: attribution.gclid || "",
         eventId: eventId,
+        confirmToken: confirmToken,
         website_url: "" // Honeypot field expected blank by Apps Script
       };
 

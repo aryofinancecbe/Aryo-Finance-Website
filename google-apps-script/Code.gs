@@ -105,7 +105,8 @@ function doGet() {
 function doPost(e) {
   var lock = LockService.getScriptLock();
   var responseMode = (e && e.parameter && e.parameter.responseMode) || "json";
-  var requestEventId = "";
+  var requestEventId = cleanText(e && e.parameter && e.parameter.eventId, 60);
+  var requestConfirmToken = cleanText(e && e.parameter && e.parameter.confirmToken, 80);
 
   try {
     lock.waitLock(10000);
@@ -115,17 +116,23 @@ function doPost(e) {
       return buildResponse(responseMode, {
         status: "error",
         eventId: requestEventId,
+        confirmToken: requestConfirmToken,
         message: "Empty or invalid enquiry payload."
       });
     }
 
-    requestEventId = cleanText(data.eventId, 60);
+    if (data.responseMode && responseMode === "json") {
+      responseMode = cleanText(data.responseMode, 30);
+    }
+    if (data.eventId) requestEventId = cleanText(data.eventId, 60);
+    if (data.confirmToken) requestConfirmToken = cleanText(data.confirmToken, 80);
 
     // 1. Honeypot spam protection
     if (data.website_url && String(data.website_url).trim() !== "") {
       return buildResponse(responseMode, {
         status: "error",
         eventId: requestEventId,
+        confirmToken: requestConfirmToken,
         message: "Spam submission rejected."
       });
     }
@@ -142,31 +149,31 @@ function doPost(e) {
     var consent = cleanText(data.consent, 10);
 
     if (!name || name.length < 2) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Valid full name is required." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Valid full name is required." });
     }
     if (!/^[6-9]\d{9}$/.test(mobile)) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Valid 10-digit Indian mobile number is required." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Valid 10-digit Indian mobile number is required." });
     }
     if (!city || city.length < 2) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "City or area is required." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "City or area is required." });
     }
     if (ALLOWED_LOAN_AMOUNTS.indexOf(loanAmount) === -1) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Invalid loan amount selection." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Invalid loan amount selection." });
     }
     if (ALLOWED_PROPERTIES.indexOf(propertyType) === -1) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Invalid property type selection." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Invalid property type selection." });
     }
     if (ALLOWED_EMPLOYMENT.indexOf(employment) === -1) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Invalid employment type selection." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Invalid employment type selection." });
     }
     if (ALLOWED_INCOME.indexOf(monthlyIncome) === -1) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Invalid monthly income selection." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Invalid monthly income selection." });
     }
     if (ALLOWED_EMIS.indexOf(existingEmis) === -1) {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Invalid existing EMIs selection." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Invalid existing EMIs selection." });
     }
     if (consent !== "Yes") {
-      return buildResponse(responseMode, { status: "error", eventId: requestEventId, message: "Explicit customer consent is required." });
+      return buildResponse(responseMode, { status: "error", eventId: requestEventId, confirmToken: requestConfirmToken, message: "Explicit customer consent is required." });
     }
 
     // 3. Prepare sheet & ensure headers exist
@@ -177,6 +184,7 @@ function doPost(e) {
       return buildResponse(responseMode, {
         status: "error",
         eventId: requestEventId,
+        confirmToken: requestConfirmToken,
         message: "Duplicate enquiry detected for this mobile number. Please wait before retrying."
       });
     }
@@ -222,12 +230,14 @@ function doPost(e) {
     return buildResponse(responseMode, {
       status: "success",
       eventId: eventId,
+      confirmToken: requestConfirmToken,
       timestamp: timestampIst
     });
   } catch (err) {
     return buildResponse(responseMode, {
       status: "error",
       eventId: requestEventId,
+      confirmToken: requestConfirmToken,
       message: "Internal error saving enquiry."
     });
   } finally {
@@ -342,8 +352,12 @@ function buildJsonResponse(obj) {
 
 /**
  * Returns a minimal confirmation HTML document for hidden-iframe form POSTs.
- * Sends ONLY the submission status/eventId back to the parent window via
- * postMessage (never exposes Google Sheet data).
+ * IMPORTANT: Google Apps Script HtmlService runs user HTML inside TWO nested
+ * Google iframes (script.google.com -> sandboxFrame -> userHtmlFrame).
+ * Calling only window.parent.postMessage() delivers the message to Google's
+ * sandboxFrame and drops it! Walking ancestor frames up to window.top ensures
+ * the host website (e.g. Vercel / Netlify) receives the verified confirmation.
+ * Never exposes any Google Sheet data.
  */
 function buildPostMessageResponse(obj) {
   var safeJson = JSON.stringify({
@@ -351,6 +365,7 @@ function buildPostMessageResponse(obj) {
     result: {
       status: obj.status || "error",
       eventId: obj.eventId || "",
+      confirmToken: obj.confirmToken || "",
       timestamp: obj.timestamp || "",
       message: obj.message || ""
     }
@@ -362,9 +377,21 @@ function buildPostMessageResponse(obj) {
   var html =
     "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"></head><body>" +
     "<script>" +
-    "(function(){var d=" +
-    safeJson +
-    ";try{if(window.parent&&window.parent!==window){window.parent.postMessage(d,\"*\");}}catch(e){}})();" +
+    "(function(){" +
+    "var d=" + safeJson + ";" +
+    "function notify(){" +
+    "var w=window.parent,hops=0;" +
+    "while(w&&w!==window&&hops<8){" +
+    "try{w.postMessage(d,\"*\");}catch(e){}" +
+    "try{if(w===window.top)break;w=w.parent;}catch(e){break;}" +
+    "hops++;" +
+    "}" +
+    "try{if(window.top&&window.top!==window)window.top.postMessage(d,\"*\");}catch(e){}" +
+    "}" +
+    "notify();" +
+    "setTimeout(notify,150);" +
+    "setTimeout(notify,600);" +
+    "})();" +
     "</script>" +
     "</body></html>";
 
