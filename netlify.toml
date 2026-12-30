@@ -1,0 +1,138 @@
+# Aryo Finance – Netlify Deployment Configuration
+# Pure static site (HTML5 / CSS3 / Vanilla JS) with zero custom backend server.
+
+[build]
+  publish = "."
+
+# Clean URL routing for all directory-based pages (supports with or without trailing slash or .html)
+[[redirects]]
+  from = "/lap"
+  to = "/lap/"
+  status = 301
+
+[[redirects]]
+  from = "/lap.html"
+  to = "/lap/"
+  status = 301
+
+[[redirects]]
+  from = "/thank-you"
+  to = "/thank-you/"
+  status = 301
+
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/thank-you/"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/refund-policy"
+  to = "/refund-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/refund-policy.html"
+  to = "/refund-policy/"
+  status = 301
+
+[[redirects]]
+  from = "/disclaimer"
+  to = "/disclaimer/"
+  status = 301
+
+[[redirects]]
+  from = "/disclaimer.html"
+  to = "/disclaimer/"
+  status = 301
+
+[[redirects]]
+  from = "/grievance"
+  to = "/grievance/"
+  status = 301
+
+[[redirects]]
+  from = "/grievance.html"
+  to = "/grievance/"
+  status = 301
+
+[[redirects]]
+  from = "/fair-practices"
+  to = "/fair-practices/"
+  status = 301
+
+[[redirects]]
+  from = "/fair-practices.html"
+  to = "/fair-practices/"
+  status = 301
+
+# Security & Privacy Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# Prevent search indexing of Thank You page
+[[headers]]
+  for = "/thank-you/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Long-term caching for static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

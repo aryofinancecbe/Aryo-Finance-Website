@@ -1,0 +1,310 @@
+/* ==========================================================================
+   ARYO FINANCE – Responsive Layout Stylesheet
+   Verified widths: 320px, 360px, 375px, 390px, 430px, 768px, 1024px, 1440px
+   ========================================================================== */
+
+/* Prevent grid children from pushing containers wider than narrow screens */
+.hero-grid > *,
+.lap-hero-grid > *,
+.enquiry-layout > *,
+.contact-grid > *,
+.about-media-grid > *,
+.bento-grid > * {
+  min-width: 0;
+}
+
+/* Compact Laptop / Tablet Landscape (<= 1180px) */
+@media (max-width: 1180px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-cta-desktop,
+  .header-phone-pill {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .lap-hero-grid,
+  .enquiry-layout,
+  .contact-grid,
+  .about-media-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .hero-3d-stage {
+    transform: none;
+  }
+
+  .hero-3d-backplane {
+    display: none;
+  }
+
+  .steps-grid::before {
+    display: none;
+  }
+
+  .trust-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-span-8,
+  .bento-span-7,
+  .bento-span-6,
+  .bento-span-5,
+  .bento-span-4,
+  .bento-span-3 {
+    grid-column: span 6;
+  }
+
+  .bento-span-12,
+  .bento-card--tablet-full {
+    grid-column: span 12;
+  }
+
+  .grid-3,
+  .lap-quick-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-float-card--top {
+    top: 12px;
+    left: 12px;
+  }
+
+  .hero-float-card--bottom {
+    bottom: 14px;
+    right: 12px;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .container {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .hero {
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .lap-hero {
+    padding: 2rem 0 2.75rem;
+  }
+
+  .brand-logo {
+    height: 44px;
+  }
+
+  .site-header.is-scrolled .brand-logo {
+    height: 42px;
+  }
+
+  .hero-float-card {
+    display: none;
+  }
+
+  .hero-highlights-strip,
+  .trust-grid,
+  .steps-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .lap-quick-facts,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-span-12,
+  .bento-span-8,
+  .bento-span-7,
+  .bento-span-6,
+  .bento-span-5,
+  .bento-span-4,
+  .bento-span-3 {
+    grid-column: span 1;
+  }
+
+  .form-card,
+  .card,
+  .bento-card,
+  .legal-doc,
+  .enquiry-aside {
+    padding: 1.45rem;
+  }
+
+  .doc-tabs-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem;
+  }
+
+  .doc-tab-btn {
+    padding: 0.6rem 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .floating-whatsapp {
+    display: none !important;
+  }
+
+  .mobile-contact-bar:not(.is-unconfigured-hidden) {
+    display: flex;
+  }
+
+  body.has-mobile-contact-bar {
+    padding-bottom: 78px;
+  }
+
+  .thank-you-card {
+    padding: 2.25rem 1.35rem;
+  }
+
+  .thank-you-actions {
+    flex-direction: column;
+  }
+
+  .thank-you-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Compact Smartphones (360px, 375px, 390px, 430px) */
+@media (max-width: 430px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .header-inner {
+    gap: 0.45rem;
+  }
+
+  .brand-link {
+    padding: 0.15rem;
+  }
+
+  .brand-logo {
+    height: 40px;
+    max-width: 112px;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+  }
+
+  .lang-btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .doc-tabs-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-trigger {
+    padding: 1rem 1.05rem;
+    font-size: 0.96rem;
+  }
+
+  .faq-panel {
+    padding: 0 1.05rem 1.1rem;
+  }
+
+  .map-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .map-card-footer .btn {
+    width: 100%;
+  }
+}
+
+/* Ultra-compact 320px safeguard */
+@media (max-width: 340px) {
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .brand-logo {
+    height: 36px;
+    max-width: 96px;
+  }
+
+  .lang-btn {
+    padding: 0.25rem 0.38rem;
+    font-size: 0.72rem;
+  }
+
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Print styles for Legal Pages */
+@media print {
+  .site-header,
+  .site-footer,
+  .floating-whatsapp,
+  .mobile-contact-bar,
+  .cookie-banner,
+  .mobile-drawer,
+  .mobile-drawer-backdrop {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .legal-doc {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}
