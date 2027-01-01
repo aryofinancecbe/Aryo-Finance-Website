@@ -770,10 +770,14 @@ html[lang="ta"] .footer-heading {
 .footer-contact-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
-  color: #DCE7F2;
+  gap: 0.85rem;
+  color: #D2E1EE;
   text-decoration: none;
-  transition: color 0.2s var(--ease), opacity 0.2s var(--ease);
+  transition: color 250ms var(--ease), opacity 250ms var(--ease);
+}
+
+.footer-contact-link--top {
+  align-items: flex-start;
 }
 
 .footer-contact-link:hover {
@@ -783,64 +787,87 @@ html[lang="ta"] .footer-heading {
 }
 
 .footer-contact-icon {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #8FE0B5;
+  background-color: rgba(219, 234, 248, 0.13);
+  border: 1px solid rgba(219, 234, 248, 0.22);
+  color: #DCE9F5;
   flex-shrink: 0;
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), color 0.2s var(--ease);
+  transition: background-color 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease), transform 250ms var(--ease), box-shadow 250ms var(--ease);
 }
 
 .footer-contact-icon svg {
-  width: 17px;
-  height: 17px;
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
 }
 
-.footer-contact-link:hover .footer-contact-icon {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.3);
+.footer-contact-icon--instagram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+  pointer-events: none;
+}
+
+/* Hover-only Brand Colours for Footer Contact Icons (250ms, max scale 1.05) */
+.footer-contact-link:hover .footer-contact-icon--location,
+.footer-contact-icon--location:hover {
+  background-color: #2563EB;
+  border-color: #2563EB;
   color: #FFFFFF;
-  transform: translateY(-1px);
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
 }
 
-/* Official High-Contrast WhatsApp Footer Icon */
-.footer-contact-icon--whatsapp {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #25D366;
-  border: 1px solid #3CE07A;
+.footer-contact-link:hover .footer-contact-icon--phone,
+.footer-contact-icon--phone:hover {
+  background-color: #1E8E5A;
+  border-color: #1E8E5A;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(30, 142, 90, 0.32);
 }
 
-.footer-contact-icon--whatsapp svg {
-  width: 20px;
-  height: 20px;
-}
-
-.footer-whatsapp-link {
-  font-weight: 600;
+.footer-contact-link:hover .footer-contact-icon--whatsapp,
+.footer-contact-icon--whatsapp:hover {
+  background-color: #25D366;
+  border-color: #25D366;
   color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.36);
 }
 
-.footer-whatsapp-link:hover {
-  color: #9FF2BF;
-  text-decoration: none;
+.footer-contact-link:hover .footer-contact-icon--email,
+.footer-contact-icon--email:hover {
+  background-color: #1D70B8;
+  border-color: #1D70B8;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(29, 112, 184, 0.32);
+}
+
+.footer-contact-link:hover .footer-contact-icon--instagram,
+.footer-contact-icon--instagram:hover {
+  border-color: transparent;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(221, 42, 123, 0.34);
+}
+
+.footer-contact-link:hover .footer-contact-icon--instagram::before,
+.footer-contact-icon--instagram:hover::before {
   opacity: 1;
-}
-
-.footer-whatsapp-link:hover .footer-contact-icon--whatsapp {
-  background: #20BD5A;
-  border-color: #6CEAA0;
-  color: #FFFFFF;
-  transform: scale(1.06);
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.48);
 }
 
 .footer-contact-text {
@@ -854,7 +881,7 @@ html[lang="ta"] .footer-heading {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #8FC4A9;
+  color: #9BBAD4;
 }
 
 .footer-social {

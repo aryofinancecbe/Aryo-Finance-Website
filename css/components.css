@@ -748,12 +748,6 @@ html[lang="ta"] .loan-metric-label {
   color: var(--color-trust-dark);
 }
 
-.icon-badge--whatsapp {
-  background: #25D366;
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-}
-
 .card:hover .icon-badge,
 .bento-card:not(.bento-card--navy):hover .icon-badge {
   transform: scale(1.07);
@@ -1264,6 +1258,110 @@ html[lang="ta"] .loan-metric-label {
   gap: 0.95rem;
 }
 
+.contact-info-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: color 250ms var(--ease);
+}
+
+.contact-info-link:hover {
+  color: inherit;
+  text-decoration: none;
+  opacity: 1;
+}
+
+/* Uniform Neutral Contact Icons (Hover-Only Brand Colours, 250ms, max scale 1.05) */
+.contact-icon {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: #EBF2F8;
+  border: 1px solid #D5E2EE;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: background-color 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease), transform 250ms var(--ease), box-shadow 250ms var(--ease);
+}
+
+.contact-icon svg {
+  position: relative;
+  z-index: 1;
+  width: 21px;
+  height: 21px;
+}
+
+.contact-icon--instagram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+  pointer-events: none;
+}
+
+.contact-info-link:hover .contact-icon--location,
+.contact-icon--location:hover {
+  background-color: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+.contact-info-link:hover .contact-icon--phone,
+.contact-icon--phone:hover {
+  background-color: #1E8E5A;
+  border-color: #1E8E5A;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(30, 142, 90, 0.28);
+}
+
+.contact-info-link:hover .contact-icon--whatsapp,
+.contact-icon--whatsapp:hover {
+  background-color: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.32);
+}
+
+.contact-info-link:hover .contact-icon--email,
+.contact-icon--email:hover {
+  background-color: #1D70B8;
+  border-color: #1D70B8;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(29, 112, 184, 0.28);
+}
+
+.contact-info-link:hover .contact-icon--instagram,
+.contact-icon--instagram:hover {
+  border-color: transparent;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(221, 42, 123, 0.3);
+}
+
+.contact-info-link:hover .contact-icon--instagram::before,
+.contact-icon--instagram:hover::before {
+  opacity: 1;
+}
+
+.contact-info-link:hover .contact-info-value {
+  color: var(--color-primary);
+}
+
 .contact-info-label {
   display: block;
   font-size: 0.78rem;
@@ -1283,6 +1381,7 @@ html[lang="ta"] .contact-info-label {
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-text);
+  transition: color 250ms var(--ease);
 }
 
 .map-card {
