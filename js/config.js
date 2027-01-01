@@ -46,7 +46,7 @@ const SITE_CONFIG = {
 
   googleMapsEmbed: "[GOOGLE MAPS EMBED URL]",
 
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbyMZZ2UpegGFI1EbtsdbiIuXNS_BrktKBSG9PQtzDgJwcb2OyZkyJ_QlUXHWHZ9KcOL/exec",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxVn-XEGyltQKbnG_qtrcw2YifBmuvNuK5KukPL0uNwzr3pYiX5bwFpNMDCYg1C0b3hWw/exec",
 
   /* Configurable policy & operational fields (client confirmation required) */
   documentReturnDays: "[X]",
