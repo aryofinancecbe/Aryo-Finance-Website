@@ -30,7 +30,12 @@
 
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 2.25rem;
+  }
+
+  .map-embed-area,
+  .map-embed-area iframe {
+    min-height: 310px;
   }
 }
 
@@ -207,6 +212,24 @@
 
   .thank-you-actions .btn {
     width: 100%;
+  }
+
+  .site-footer {
+    padding: 3.5rem 0 2rem;
+  }
+
+  .footer-grid {
+    gap: 2rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .map-card {
+    min-height: 340px;
+  }
+
+  .map-embed-area,
+  .map-embed-area iframe {
+    min-height: 270px;
   }
 }
 

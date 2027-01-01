@@ -269,19 +269,19 @@
       "contact.eyebrow": "Visit or Reach Us",
       "contact.title": "Meet our Coimbatore team in person",
       "contact.lead":
-        "Prefer talking face to face? Visit our Gandhipudur office to discuss your Loan Against Property requirement in English or Tamil.",
-      "contact.officeTitle": "Aryo Finance – Gandhipudur Office",
+        "Prefer talking face to face? Visit our Gandhipudhur, Uppilipalayam office to discuss your Loan Against Property requirement in English or Tamil.",
+      "contact.officeTitle": "Aryo Finance – Coimbatore Office",
       "contact.addressLabel": "Office Address",
-      "contact.addressVal": "16, Chennimalai Nagar, Gandhipudur, Coimbatore 641015, Tamil Nadu.",
+      "contact.addressVal": "16, Chennimalai Nagar, Gandhipudhur, Uppilipalayam, Coimbatore - 641015",
       "contact.phoneLabel": "Phone",
       "contact.whatsappLabel": "WhatsApp",
       "contact.emailLabel": "Business Email",
       "contact.instagramLabel": "Instagram",
       "contact.hoursLabel": "Office Hours",
       "contact.pendingNotice":
-        "Direct phone, WhatsApp, email and office hours will appear here once updated by our office. Meanwhile, please submit the enquiry form above or visit our Gandhipudur office.",
-      "contact.mapTitle": "Gandhipudur, Coimbatore – 641015",
-      "contact.mapDesc": "16, Chennimalai Nagar, Gandhipudur, Coimbatore 641015, Tamil Nadu.",
+        "Direct phone, WhatsApp, email and office hours will appear here once updated by our office. Meanwhile, please submit the enquiry form above or visit our Gandhipudhur, Uppilipalayam office.",
+      "contact.mapTitle": "Gandhipudhur, Uppilipalayam, Coimbatore - 641015",
+      "contact.mapDesc": "16, Chennimalai Nagar, Gandhipudhur, Uppilipalayam, Coimbatore - 641015",
       "contact.grievancePrompt_html":
         'For complaints, see our <a href="/grievance/">Grievance Redressal</a> page.',
 
@@ -304,7 +304,7 @@
       "lap.fact2.title": "Tenure up to 7 Years",
       "lap.fact2.desc": "Repay comfortably through structured monthly EMIs that match your income.",
       "lap.fact3.title": "Local Coimbatore Office",
-      "lap.fact3.desc": "16, Chennimalai Nagar, Gandhipudur — meet our team face to face anytime.",
+      "lap.fact3.desc": "16, Chennimalai Nagar, Gandhipudhur, Uppilipalayam, Coimbatore - 641015 — meet our team face to face anytime.",
       "lap.ctaBandTitle": "Ready to check your property loan options?",
       "lap.ctaBandSub": "Share your basic details now for a same-working-day callback from our Coimbatore office.",
       "lap.ctaBandBtn": "Go to Enquiry Form",
@@ -324,7 +324,7 @@
       /* Contact Page */
       "contactPage.bannerTitle": "Contact Aryo Finance",
       "contactPage.bannerSub":
-        "Visit our Gandhipudur, Coimbatore office or send an online enquiry for Loan Against Property from ₹2 lakh to ₹20 lakh.",
+        "Visit our Gandhipudhur, Uppilipalayam, Coimbatore office or send an online enquiry for Loan Against Property from ₹2 lakh to ₹20 lakh.",
 
       /* Legal Page Titles */
       "legal.privacyTitle": "Privacy Policy",
@@ -609,7 +609,7 @@
         "நேரில் பேசித் தெரிந்துகொள்ள விரும்புகிறீர்களா? தமிழ் அல்லது ஆங்கிலத்தில் சொத்து அடமானக் கடன் விவரங்களை அறிய எங்கள் காந்திபுதூர் அலுவலகத்திற்கு வாருங்கள்.",
       "contact.officeTitle": "ஆர்யோ ஃபைனான்ஸ் – காந்திபுதூர் அலுவலகம்",
       "contact.addressLabel": "அலுவலக முகவரி",
-      "contact.addressVal": "16, சென்னிமலை நகர், காந்திபுதூர், கோயம்புத்தூர் 641015, தமிழ்நாடு.",
+      "contact.addressVal": "16, சென்னிமலை நகர், காந்திபுதூர், உப்பிலிபாளையம், கோயம்புத்தூர் - 641015",
       "contact.phoneLabel": "தொலைபேசி",
       "contact.whatsappLabel": "WhatsApp",
       "contact.emailLabel": "மின்னஞ்சல்",
@@ -617,8 +617,8 @@
       "contact.hoursLabel": "அலுவலக நேரம்",
       "contact.pendingNotice":
         "நேரடி தொலைபேசி, WhatsApp, மின்னஞ்சல் மற்றும் அலுவலக நேரம் எங்கள் அலுவலகத்தால் புதுப்பிக்கப்பட்டவுடன் இங்கே தோன்றும். அதுவரை, மேலே உள்ள விசாரணைப் படிவத்தைப் பயன்படுத்தவும் அல்லது காந்திபுதூர் அலுவலகத்திற்கு நேரில் வாருங்கள்.",
-      "contact.mapTitle": "காந்திபுதூர், கோயம்புத்தூர் – 641015",
-      "contact.mapDesc": "16, சென்னிமலை நகர், காந்திபுதூர், கோயம்புத்தூர் 641015, தமிழ்நாடு.",
+      "contact.mapTitle": "காந்திபுதூர், உப்பிலிபாளையம், கோயம்புத்தூர் - 641015",
+      "contact.mapDesc": "16, சென்னிமலை நகர், காந்திபுதூர், உப்பிலிபாளையம், கோயம்புத்தூர் - 641015",
       "contact.grievancePrompt_html":
         'புகார்களுக்கு, எங்கள் <a href="/grievance/">குறைதீர்ப்பு (Grievance Redressal)</a> பக்கத்தைப் பார்க்கவும்.',
 
@@ -641,7 +641,7 @@
       "lap.fact2.title": "7 ஆண்டுகள் வரை கால அவகாசம்",
       "lap.fact2.desc": "உங்கள் மாத வருமானத்திற்கு ஏற்ப வசதியான EMI முறையில் திருப்பிச் செலுத்தலாம்.",
       "lap.fact3.title": "கோயம்புத்தூர் சொந்த அலுவலகம்",
-      "lap.fact3.desc": "16, சென்னிமலை நகர், காந்திபுதூர் — எங்கள் குழுவை நேரில் சந்தித்துப் பேசலாம்.",
+      "lap.fact3.desc": "16, சென்னிமலை நகர், காந்திபுதூர், உப்பிலிபாளையம், கோயம்புத்தூர் - 641015 — எங்கள் குழுவை நேரில் சந்தித்துப் பேசலாம்.",
       "lap.ctaBandTitle": "உங்கள் சொத்து அடமானக் கடன் வாய்ப்பை அறியத் தயாரா?",
       "lap.ctaBandSub": "அதே வேலை நாளில் கோயம்புத்தூர் அலுவலக அழைப்பைப் பெற உங்கள் அடிப்படை விவரங்களைப் பகிருங்கள்.",
       "lap.ctaBandBtn": "விசாரணைப் படிவத்திற்குச் செல்லவும்",

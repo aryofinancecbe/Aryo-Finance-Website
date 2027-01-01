@@ -44,7 +44,7 @@ const SITE_CONFIG = {
 
   googleBusinessProfile: "[GOOGLE BUSINESS PROFILE URL]",
 
-  googleMapsEmbed: "[GOOGLE MAPS EMBED URL]",
+  googleMapsEmbed: "https://maps.google.com/maps?q=16%2C+Chennimalai+Nagar%2C+Gandhipudhur%2C+Uppilipalayam%2C+Coimbatore+-+641015&t=&z=16&ie=UTF8&iwloc=&output=embed",
 
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbxVn-XEGyltQKbnG_qtrcw2YifBmuvNuK5KukPL0uNwzr3pYiX5bwFpNMDCYg1C0b3hWw/exec",
 
@@ -63,10 +63,10 @@ const SITE_CONFIG = {
   googleAdsId: "",
 
   /* Static approved business facts (do not alter without client approval) */
-  addressLine1: "16, Chennimalai Nagar, Gandhipudur,",
-  addressLine2: "Coimbatore – 641015, Tamil Nadu, India.",
-  fullAddress: "16, Chennimalai Nagar, Gandhipudur, Coimbatore – 641015, Tamil Nadu, India.",
-  mapsSearchQuery: "16, Chennimalai Nagar, Gandhipudur, Coimbatore 641015, Tamil Nadu, India",
+  addressLine1: "16, Chennimalai Nagar, Gandhipudhur,",
+  addressLine2: "Uppilipalayam, Coimbatore - 641015",
+  fullAddress: "16, Chennimalai Nagar, Gandhipudhur, Uppilipalayam, Coimbatore - 641015",
+  mapsSearchQuery: "16, Chennimalai Nagar, Gandhipudhur, Uppilipalayam, Coimbatore - 641015",
 
   /* Configurable eligibility benchmarks (pending client confirmation) */
   eligibility: {
@@ -118,7 +118,7 @@ const SITE_CONFIG = {
       return SITE_CONFIG.googleBusinessProfile;
     }
     return (
-      "https://www.google.com/maps/search/?api=1&query=" +
+      "https://www.google.com/maps/dir/?api=1&destination=" +
       encodeURIComponent(SITE_CONFIG.mapsSearchQuery)
     );
   }
@@ -236,10 +236,15 @@ const SITE_CONFIG = {
     // 7. Google Maps embed container
     document.querySelectorAll("[data-maps-embed]").forEach(function (container) {
       if (isConfigured(SITE_CONFIG.googleMapsEmbed)) {
-        if (!container.querySelector("iframe")) {
+        var existingIframe = container.querySelector("iframe");
+        if (existingIframe) {
+          if (existingIframe.getAttribute("src") !== SITE_CONFIG.googleMapsEmbed) {
+            existingIframe.setAttribute("src", SITE_CONFIG.googleMapsEmbed);
+          }
+        } else {
           var iframe = document.createElement("iframe");
           iframe.src = SITE_CONFIG.googleMapsEmbed;
-          iframe.title = "Aryo Finance Office Location - Gandhipudur, Coimbatore";
+          iframe.title = "Aryo Finance Office Location - 16, Chennimalai Nagar, Gandhipudhur, Uppilipalayam, Coimbatore - 641015";
           iframe.loading = "lazy";
           iframe.referrerPolicy = "no-referrer-when-downgrade";
           iframe.setAttribute("allowfullscreen", "");
