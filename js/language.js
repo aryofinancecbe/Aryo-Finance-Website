@@ -213,7 +213,7 @@
         "Yes, foreclosure or early closure options are available in accordance with the terms mentioned in your loan agreement and sanction letter. Please ask our team for the exact prepayment and closure terms applicable to your loan before signing.",
       "faq.q10": "10. Is my property safe with you? When do I get the documents back?",
       "faq.a10_html":
-        'Your original property documents are stored safely under documented custody while your loan is active, and you continue to stay in or use your property. Upon full repayment and closure of all loan dues, your original property documents are returned to you within <span data-config-text="documentReturnDays" data-allow-placeholder="true">[X]</span> working days along with a loan closure letter and mortgage release support.',
+        'Your original property documents are stored safely under documented custody while your loan is active, and you continue to stay in or use your property. Upon full repayment and closure of all loan dues, your original property documents are returned to you within <span data-config-text="documentReturnDays">5–7</span> working days along with a loan closure letter and mortgage release support.',
 
       /* Home – Section 9: Enquiry Form */
       "form.eyebrow": "Quick Loan Enquiry",
@@ -550,7 +550,7 @@
         "ஆம், உங்கள் கடன் ஒப்பந்தம் மற்றும் அனுமதிக் கடிதத்தில் உள்ள விதிமுறைகளின்படி கடனை முன்கூட்டியே அடைக்கும் வசதி உள்ளது. கையொப்பமிடும் முன்பே முன்கூட்டிய கடன் அடைப்பு விதிமுறைகளை எங்கள் குழுவிடம் கேட்டுத் தெளிவுபடுத்திக் கொள்ளலாம்.",
       "faq.q10": "10. என் சொத்து ஆவணங்கள் பாதுகாப்பாக இருக்குமா? ஆவணங்கள் எப்போது திருப்பித் தரப்படும்?",
       "faq.a10_html":
-        'கடன் செயல்பாட்டில் இருக்கும்போது உங்கள் அசல் சொத்து ஆவணங்கள் ஆவணப்படுத்தப்பட்ட பாதுகாப்பில் வைக்கப்படும்; நீங்கள் உங்கள் சொத்தில் தொடர்ந்து வசிக்கலாம் அல்லது பயன்படுத்தலாம். கடன் தொகை முழுமையாகத் திருப்பிச் செலுத்தப்பட்ட பிறகு, <span data-config-text="documentReturnDays" data-allow-placeholder="true">[X]</span> வேலை நாட்களுக்குள் கடன் நிறைவுக் கடிதம் மற்றும் அடமான விடுவிப்பு உதவியுடன் உங்கள் அசல் ஆவணங்கள் திருப்பி வழங்கப்படும்.',
+        'கடன் செயல்பாட்டில் இருக்கும்போது உங்கள் அசல் சொத்து ஆவணங்கள் ஆவணப்படுத்தப்பட்ட பாதுகாப்பில் வைக்கப்படும்; நீங்கள் உங்கள் சொத்தில் தொடர்ந்து வசிக்கலாம் அல்லது பயன்படுத்தலாம். கடன் தொகை முழுமையாகத் திருப்பிச் செலுத்தப்பட்ட பிறகு, <span data-config-text="documentReturnDays">5–7</span> வேலை நாட்களுக்குள் கடன் நிறைவுக் கடிதம் மற்றும் அடமான விடுவிப்பு உதவியுடன் உங்கள் அசல் ஆவணங்கள் திருப்பி வழங்கப்படும்.',
 
       /* Home – Section 9: Enquiry Form */
       "form.eyebrow": "விரைவு கடன் விசாரணை",

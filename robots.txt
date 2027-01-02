@@ -1,9 +1,8 @@
 # Aryo Finance – robots.txt
-# Update the Sitemap URL below with your live HTTPS domain before launch.
 
 User-agent: *
 Allow: /
 Disallow: /thank-you/
 Disallow: /google-apps-script/
 
-Sitemap: https://[DOMAIN]/sitemap.xml
+Sitemap: https://www.aryofinance.com/sitemap.xml

@@ -21,7 +21,7 @@ const SITE_CONFIG = {
 
   email: "aryofinancecbe@gmail.com",
 
-  domain: "[DOMAIN]",
+  domain: "www.aryofinance.com",
 
   officeHours: "Monday – Saturday: 9:00 AM to 6:00 PM",
 
@@ -36,8 +36,8 @@ const SITE_CONFIG = {
 
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbxVn-XEGyltQKbnG_qtrcw2YifBmuvNuK5KukPL0uNwzr3pYiX5bwFpNMDCYg1C0b3hWw/exec",
 
-  /* Configurable policy & operational fields (client confirmation required) */
-  documentReturnDays: "[X]",
+  /* Configurable policy & operational fields */
+  documentReturnDays: "5–7",
 
   /* Optional official logo overrides (supports transparent PNG or SVG)
    * Leave empty to use the built-in SVG brand mark in /assets/logo/ */
