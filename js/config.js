@@ -21,21 +21,9 @@ const SITE_CONFIG = {
 
   email: "aryofinancecbe@gmail.com",
 
-  licenceNumber: "[LICENCE NO]",
-
   domain: "[DOMAIN]",
 
-  managingPartner: "[PARTNER NAME]",
-
-  grievanceOfficer: "[GRO NAME]",
-
-  grievancePhone: "[GRO PHONE]",
-
-  grievanceEmail: "[GRO EMAIL]",
-
-  officeHours: "[OFFICE HOURS]",
-
-  effectiveDate: "[EFFECTIVE DATE]",
+  officeHours: "Monday – Saturday: 9:00 AM to 6:00 PM",
 
   instagram: "https://www.instagram.com/financearyo/",
   instagramHandle: "@financearyo",
@@ -208,13 +196,13 @@ const SITE_CONFIG = {
         return;
       }
       el.removeAttribute("aria-disabled");
-      if (key === "phone" || key === "grievancePhone") {
+      if (key === "phone") {
         el.setAttribute("href", buildTelHref(val));
       } else if (key === "whatsapp") {
         el.setAttribute("href", buildWhatsAppHref(val, activeLang));
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener noreferrer");
-      } else if (key === "email" || key === "grievanceEmail") {
+      } else if (key === "email") {
         el.setAttribute("href", "mailto:" + val.trim());
       } else if (key === "domain") {
         var href = /^https?:\/\//i.test(val) ? val : "https://" + val;
